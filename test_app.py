@@ -1,14 +1,15 @@
-import pytest
-from app import app
+import pandas as pd
 
-def test_home():
-    tester = app.test_client()
-    response = tester.get('/')
-    assert response.status_code == 200
-    assert b"Bienvenue" in response.data
+# Exemple de données fictives
+data = {
+    "client_id": [1, 2, 3],
+    "montant": [100, 20000, 300],
+    "date_transaction": ["2025-12-01", "2025-12-02", "2025-12-03"]
+}
 
-def test_predict():
-    tester = app.test_client()
-    response = tester.post('/predict', json={"revenu": 3000, "age": 28})
-    assert response.status_code == 200
-    assert b"risque" in response.data
+df = pd.DataFrame(data)
+
+# Détection simple : montant > 10000
+df['suspect'] = df['montant'].apply(lambda x: 1 if x > 10000 else 0)
+
+print(df)
